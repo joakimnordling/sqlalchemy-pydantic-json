@@ -86,7 +86,7 @@ def make_render_item(*args: Never, wrap: _RenderItem | None = None) -> _RenderIt
     """
     # `*args` only exists to give a clear error when the function itself is passed to Alembic
     # (``render_item=make_render_item``), which then calls it with three positional arguments.
-    if args:  # ty: ignore[redundant-condition]  # only reachable when called untyped, by Alembic
+    if args:  # only reachable when called untyped, by Alembic
         raise TypeError(
             "make_render_item() takes no positional arguments. Pass its result to Alembic: "
             "context.configure(render_item=make_render_item()), or "
