@@ -103,7 +103,7 @@ class PydanticJSON(TypeDecorator[_M]):
     # A property, as in TypeDecorator (memoized there since SQLAlchemy 2.1.2; here the class is
     # cached by _comparator_class()). Written like this, mypy accepts the override (pyright and ty
     # not: TypeEngine declares a plain, writable attribute).
-    comparator_factory = property(_comparator_factory)  # pyright: ignore[reportAssignmentType]  # ty: ignore[invalid-property-type-override]
+    comparator_factory = property(_comparator_factory)  # pyright: ignore[reportAssignmentType]  # ty: ignore[incompatible-property-override]
 
     def coerce_compared_value(self, op: Any, value: Any) -> TypeEngine[Any]:
         # A model, or a whole document compared with == or !=, is stored as the model would be.
@@ -481,7 +481,7 @@ class _TrackedContainer:
 
 # MutableList's and MutableSet's in-place operators (__iadd__, __ior__, ...) don't match list's and
 # set's; that comes from SQLAlchemy.
-class _TrackedList(_TrackedContainer, MutableList[_T]):  # ty: ignore[invalid-method-override]
+class _TrackedList(_TrackedContainer, MutableList[_T]):  # ty: ignore[incompatible-method-override]
     # MutableList pickles and deep-copies itself as `cls(items)`: link the items here too.
     def __init__(self, items: Iterable[_T] = (), /) -> None:
         super().__init__()
@@ -570,7 +570,7 @@ class _TrackedDefaultDict(  # pyright: ignore[reportIncompatibleMethodOverride]
         return self[key]
 
 
-class _TrackedSet(_TrackedContainer, MutableSet[_T]):  # ty: ignore[invalid-method-override]
+class _TrackedSet(_TrackedContainer, MutableSet[_T]):  # ty: ignore[incompatible-method-override]
     pass
 
 
