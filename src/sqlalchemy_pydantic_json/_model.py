@@ -570,7 +570,7 @@ class _TrackedDefaultDict(  # pyright: ignore[reportIncompatibleMethodOverride]
         return self[key]
 
 
-class _TrackedSet(_TrackedContainer, MutableSet[_T]):  # ty: ignore[incompatible-method-override]
+class _TrackedSet(_TrackedContainer, MutableSet[_T]):
     pass
 
 

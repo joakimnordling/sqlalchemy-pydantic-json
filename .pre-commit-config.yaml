@@ -12,21 +12,21 @@ repos:
       - id: check-added-large-files
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [--fix]
       - id: ruff-format
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.9
+    rev: 0.14.0
     hooks:
       - id: uv-lock
 
   # Runs `uv check`, so ty sees the project's dependencies. The rev is the ty version;
   # keep it in sync with the ty pin in pyproject.toml.
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v0.0.109
+    rev: v1.5.0
     hooks:
       - id: ty
 
@@ -43,4 +43,4 @@ repos:
     hooks:
       - id: actionlint
         additional_dependencies:
-          - github.com/wasilibs/go-shellcheck/cmd/shellcheck@v0.11.1
+          - github.com/wasilibs/go-shellcheck/cmd/shellcheck@v0.12.0
